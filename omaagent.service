@@ -1,0 +1,15 @@
+[Unit]
+Description=OmaAgent - Omarchy agents usage webapp (phone over Tailscale)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/OmaAgent
+Environment=OMAAGENT_HOST=127.0.0.1
+Environment=OMAAGENT_PORT=8795
+ExecStart=/usr/bin/python3 %h/projects/OmaAgent/server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
